@@ -42,51 +42,28 @@ body {
     --chart-4: 2 100% 75%;
     --chart-5: 150 40% 50%;
     --radius: 0.8rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  /* Remove dark theme if not needed */
   .dark {
-    --background: 90 20% 98%;
-    --foreground: 20 15% 25%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 20 15% 25%;
-
-    --popover: 90 20% 98%;
-    --popover-foreground: 20 15% 25%;
-
-    --primary: 142 45% 34%;
-    --primary-foreground: 40 33% 97%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 38 40% 94%;
-    --muted-foreground: 20 10% 40%;
-
-    --accent: 28 35% 49%;
-    --accent-foreground: 20 15% 25%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 38 30% 90%;
-    --input: 38 30% 92%;
-    --ring: 142 45% 34%;
-    
-    --chart-1: 142 45% 34%;
-    --chart-2: 28 35% 49%;
-    --chart-3: 206 100% 85%;
-    --chart-4: 2 100% 75%;
-    --chart-5: 150 40% 50%;
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142 60% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 28 45% 55%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142 60% 50%;
   }
 }
 
@@ -100,6 +77,24 @@ body {
 }
 
 @layer utilities {
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background-color: hsl(var(--accent) / 0.5);
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-1000px);
+      opacity: 0;
+    }
+  }
+
   .animation-unfurl {
     stroke-dasharray: 1000;
     stroke-dashoffset: 1000;
@@ -125,35 +120,5 @@ body {
       opacity: 0.8;
       transform: scale(1.05);
     }
-  }
-  
-  @keyframes slide-in-left {
-    from {
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes slide-in-right {
-    from {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  .animate-slide-in-left {
-    animation: slide-in-left 1s ease-out forwards;
-  }
-
-  .animate-slide-in-right {
-    animation: slide-in-right 1s ease-out forwards;
   }
 }

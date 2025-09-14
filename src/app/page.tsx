@@ -3,11 +3,7 @@
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import VoiceController from '@/components/voice-controller';
-import Hero from '@/components/home/hero';
-import About from '@/components/home/about';
-import Services from '@/components/home/services';
-import Impact from '@/components/home/impact';
-import Contact from '@/components/home/contact';
+import InteractiveHero from '@/components/home/interactive-hero';
 import { Button } from '@/components/ui/button';
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -36,20 +32,15 @@ export default function Home() {
 
   return (
     <>
-      <div className="relative flex min-h-screen flex-col">
+      <div className="relative flex min-h-screen flex-col bg-background">
         <Header />
         <main className="flex-1">
-          <Hero />
-          <About />
-          <Services />
-          <Impact />
-          <Contact />
+          <InteractiveHero />
         </main>
-        <Footer />
       </div>
       <VoiceController />
        {showScroll && (
-        <Button onClick={scrollTop} size="icon" className="fixed bottom-20 right-4 z-50 rounded-full shadow-lg">
+        <Button onClick={scrollTop} size="icon" className="fixed bottom-32 right-4 z-50 rounded-full shadow-lg">
           <ArrowUp className="h-6 w-6" />
         </Button>
       )}
