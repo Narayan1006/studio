@@ -20,7 +20,7 @@ export default function VoiceController() {
         await Tone.start();
         
         playerRef.current = new Tone.Player({
-            url: "https://cdn.pixabay.com/audio/2022/10/20/audio_1696201f35.mp3", // Ambient forest sound
+            url: "https://freesound.org/data/previews/413/413329_5121236-hq.mp3", // Ambient forest sound
             loop: true,
             autostart: false,
             fadeOut: 1,
