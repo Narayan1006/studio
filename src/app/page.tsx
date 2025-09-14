@@ -5,7 +5,7 @@ import Footer from '@/components/footer';
 import VoiceController from '@/components/voice-controller';
 import Hero from '@/components/home/hero';
 import About from '@/components/home/about';
-import Features from '@/components/home/features';
+import Services from '@/components/home/services';
 import Impact from '@/components/home/impact';
 import Contact from '@/components/home/contact';
 import { Button } from '@/components/ui/button';
@@ -32,7 +32,7 @@ export default function Home() {
     return () => {
       window.removeEventListener('scroll', checkScrollTop);
     }
-  });
+  }, [showScroll]);
 
   return (
     <>
@@ -41,7 +41,7 @@ export default function Home() {
         <main className="flex-1">
           <Hero />
           <About />
-          <Features />
+          <Services />
           <Impact />
           <Contact />
         </main>

@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { Trees, Menu } from 'lucide-react';
+import { Trees, Menu, House } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const navLinks = [
   { href: "/#home", label: "Home" },
   { href: "/#about", label: "About" },
-  { href: "/#features", label: "Features" },
-  { href: "/#impact", label: "Impact" },
+  { href: "/#services", label: "Services" },
+  { href: "/#impact", label: "Portfolio" },
   { href: "/#contact", label: "Contact" },
-  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export default function Header() {
@@ -20,8 +19,12 @@ export default function Header() {
         <span className="ml-3 font-bold text-2xl font-headline">EcoAspire</span>
       </Link>
       <nav className="ml-auto hidden lg:flex gap-6 items-center">
+        <Link href="/" className="text-base font-medium text-gray-700 hover:text-primary hover:underline underline-offset-4 transition-colors flex items-center gap-2">
+            <House className="h-4 w-4" />
+            Home
+        </Link>
         {navLinks.map(link => (
-          <Link key={link.href} href={link.href} className="text-base font-medium text-gray-700 hover:text-primary hover:underline underline-offset-4 transition-colors flex items-center gap-2" prefetch={false}>
+          <Link key={link.label} href={link.href} className="text-base font-medium text-gray-700 hover:text-primary hover:underline underline-offset-4 transition-colors flex items-center gap-2" prefetch={false}>
             {link.label}
           </Link>
         ))}
@@ -45,8 +48,12 @@ export default function Header() {
                 <Trees className="h-8 w-8 text-primary" />
                 <span className="text-xl">EcoAspire</span>
               </Link>
+              <Link href="/" className="text-gray-700 hover:text-primary transition-colors flex items-center gap-2">
+                  <House className="h-5 w-5" />
+                  Home
+              </Link>
               {navLinks.map(link => (
-                <Link key={link.href} href={link.href} className="text-gray-700 hover:text-primary transition-colors flex items-center gap-2">
+                <Link key={link.label} href={link.href} className="text-gray-700 hover:text-primary transition-colors flex items-center gap-2">
                   {link.label}
                 </Link>
               ))}
