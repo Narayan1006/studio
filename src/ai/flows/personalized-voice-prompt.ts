@@ -37,7 +37,7 @@ const prompt = ai.definePrompt({
   name: 'personalizedVoicePromptPrompt',
   input: {schema: PersonalizedVoicePromptInputSchema},
   output: {schema: PersonalizedVoicePromptOutputSchema},
-  prompt: `You are an AI assistant generating personalized voice prompts for the EcoImmerse application.
+  prompt: `You are an AI assistant generating personalized voice prompts for the EcoAspire application.
   Based on the user's activity and progress, generate a voice prompt to guide and encourage them.
 
   User Activity: {{{userActivity}}}

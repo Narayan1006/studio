@@ -9,7 +9,7 @@ export default function WelcomeModal() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const hasVisited = localStorage.getItem('ecoImmerseVisited');
+    const hasVisited = localStorage.getItem('ecoAspireVisited');
     if (hasVisited) {
       // Use a timeout to give the page time to load and feel less intrusive
       const timer = setTimeout(() => {
@@ -17,7 +17,7 @@ export default function WelcomeModal() {
       }, 1500);
       return () => clearTimeout(timer);
     } else {
-      localStorage.setItem('ecoImmerseVisited', 'true');
+      localStorage.setItem('ecoAspireVisited', 'true');
     }
   }, []);
 
@@ -34,7 +34,7 @@ export default function WelcomeModal() {
           </DialogDescription>
         </DialogHeader>
         <div className="flex justify-center mt-4">
-          <Button onClick={() => setIsOpen(false)}>Let's Go!</Button>
+          <Button onClick={() => setIsOpen(false)} className="bg-primary hover:bg-primary/90 text-primary-foreground">Let's Go!</Button>
         </div>
       </DialogContent>
     </Dialog>

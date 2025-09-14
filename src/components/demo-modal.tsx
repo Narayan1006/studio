@@ -73,8 +73,8 @@ export default function DemoModal({ open, onOpenChange }: DemoModalProps) {
             {isQuizFinished ? (
               <div className="animate-in fade-in-50 slide-in-from-bottom-10 duration-500">
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">Congratulations!</h2>
-                <p className="mt-4 text-muted-foreground md:text-xl">You've completed the EcoImmerse demo. You're on your way to becoming an Eco-Champion!</p>
-                <Button onClick={handleClose} className="mt-8">
+                <p className="mt-4 text-muted-foreground md:text-xl">You've completed the EcoAspire demo. You're on your way to becoming an Eco-Champion!</p>
+                <Button onClick={handleClose} className="mt-8 bg-primary text-primary-foreground hover:bg-primary/90">
                   Finish
                 </Button>
               </div>
@@ -104,7 +104,7 @@ export default function DemoModal({ open, onOpenChange }: DemoModalProps) {
                   ))}
                 </RadioGroup>
                 <div className="mt-10 flex justify-center">
-                  <Button onClick={handleNext} disabled={!selectedAnswer} size="lg">
+                  <Button onClick={handleNext} disabled={!selectedAnswer} size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
                     Next Question <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </div>
