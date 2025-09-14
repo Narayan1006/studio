@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "feature-1",
+      "description": "A close-up of a young green seedling pushing through soil, with a soft, blurry background.",
+      "imageUrl": "https://picsum.photos/seed/feat1/600/400",
+      "imageHint": "seedling soil"
+    },
+    {
+      "id": "feature-2",
+      "description": "A futuristic, glowing line graph showing an upward trend, superimposed over a world map.",
+      "imageUrl": "https://picsum.photos/seed/feat2/600/400",
+      "imageHint": "data graph"
+    },
+    {
+      "id": "feature-3",
+      "description": "A person's hand holding a smartphone that displays a glowing achievement badge with a leaf icon.",
+      "imageUrl": "https://picsum.photos/seed/feat3/600/400",
+      "imageHint": "achievement badge"
+    }
+  ]
 }
