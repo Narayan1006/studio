@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Trees, Menu, BarChart, Trophy, Users, Bell, User } from 'lucide-react';
+import { Trees, Menu, BarChart, Trophy, Users, Bell, User, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -14,10 +14,14 @@ import {
 
 
 const navLinks = [
-  { href: "/challenges", label: "Challenge Hub", icon: Trophy },
+  { href: "/", label: "Home", icon: Home },
+  { href: "/challenges", label: "Challenges", icon: Trophy },
   { href: "/dashboard", label: "Dashboard", icon: BarChart },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/community", label: "Community", icon: Users },
+  { href: "/learn", label: "Learn", icon: Users },
+  { href: "/marketplace", label: "Marketplace", icon: Users },
+  { href: "/profile", label: "Profile", icon: User },
 ];
 
 export default function Header() {
