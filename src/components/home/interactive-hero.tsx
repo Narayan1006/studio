@@ -49,13 +49,13 @@ const InteractiveHero = () => {
       </div>
 
       <div className="relative z-10 flex flex-col items-center text-center px-4">
-        <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+        <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 animation-pulse">
           <CheckCircle className="h-8 w-8 text-primary" />
         </div>
         <h1 className="text-4xl font-extrabold tracking-tighter text-foreground sm:text-5xl md:text-6xl lg:text-7xl font-headline">
           Every Action Creates
           <br />
-          <span className="text-destructive">Ripples of Change</span>
+          <span className="text-primary">Ripples of Change</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
           Transform your environmental impact through immersive experiences, community challenges, and real-time visualization of your contribution to a sustainable future.
@@ -68,21 +68,21 @@ const InteractiveHero = () => {
 
       <div className="absolute bottom-10 left-0 right-0 z-20 px-4">
         <div className="container mx-auto flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button asChild size="lg" className="w-full sm:w-auto text-base">
+            <Button asChild size="lg" className="w-full sm:w-auto text-base h-14 px-8 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 <Link href="/dashboard">
-                    <Leaf className="mr-2 h-5 w-5" />
+                    <Leaf className="mr-2 h-6 w-6" />
                     Start Your Impact Journey
                 </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto bg-background/70 backdrop-blur-sm text-base">
+            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto bg-background/70 backdrop-blur-sm text-base h-14 px-8 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 <Link href="/community">
-                    <Users className="mr-2 h-5 w-5" />
+                    <Users className="mr-2 h-6 w-6" />
                     Explore Community Forest
                 </Link>
             </Button>
-            <Button asChild size="lg" variant="destructive" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-base">
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto text-base h-14 px-8 rounded-full shadow-lg bg-accent/90 text-white hover:bg-accent hover:-translate-y-1 transition-all duration-300">
                 <Link href="/challenges">
-                    <Target className="mr-2 h-5 w-5" />
+                    <Target className="mr-2 h-6 w-6" />
                     Take a Challenge
                 </Link>
             </Button>
