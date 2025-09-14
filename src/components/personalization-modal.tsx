@@ -4,7 +4,6 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardContent, CardTitle } from '@/components/ui/card';
 import { Leaf, Users, Crosshair, CheckCircle, X } from 'lucide-react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 type PersonalizationModalProps = {
@@ -56,7 +55,7 @@ export default function PersonalizationModal({ open, onOpenChange }: Personaliza
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogContent className="max-w-6xl w-full bg-transparent border-none shadow-none p-0">
-             <div className="relative bg-background/80 backdrop-blur-lg rounded-2xl p-8 md:p-12 shadow-2xl border">
+             <div className="relative bg-background/90 backdrop-blur-lg rounded-2xl p-8 md:p-12 shadow-2xl border">
                 <Button variant="ghost" size="icon" className="absolute top-4 right-4 text-muted-foreground" onClick={() => onOpenChange(false)}>
                     <X className="h-6 w-6"/>
                     <span className="sr-only">Close</span>

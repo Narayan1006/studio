@@ -6,7 +6,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
 const navLinks = [
   { href: "/", label: "Home", icon: HomeIcon },
-  { href: "/#features", label: "Features" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/challenges", label: "Challenges" },
   { href: "/community", label: "Community" },

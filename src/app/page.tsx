@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import VoiceController from '@/components/voice-controller';
@@ -10,6 +10,24 @@ import PersonalizationModal from '@/components/personalization-modal';
 
 export default function Home() {
   const [isPersonalizationModalOpen, setIsPersonalizationModalOpen] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(false);
+
+  useEffect(() => {
+    // Show personalization on first visit, welcome on subsequent visits.
+    const hasVisited = localStorage.getItem('ecoAspireVisited');
+    if (hasVisited) {
+      const timer = setTimeout(() => {
+        setShowWelcome(true);
+      }, 1500);
+      return () => clearTimeout(timer);
+    } else {
+        const timer = setTimeout(() => {
+            setIsPersonalizationModalOpen(true);
+        }, 1500);
+        localStorage.setItem('ecoAspireVisited', 'true');
+        return () => clearTimeout(timer);
+    }
+  }, []);
 
   return (
     <>
@@ -21,7 +39,7 @@ export default function Home() {
         <Footer />
       </div>
       <VoiceController />
-      <WelcomeModal />
+      <WelcomeModal open={showWelcome} onOpenChange={setShowWelcome} />
       <PersonalizationModal 
         open={isPersonalizationModalOpen}
         onOpenChange={setIsPersonalizationModalOpen}

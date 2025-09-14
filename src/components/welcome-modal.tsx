@@ -1,29 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Sparkles } from 'lucide-react';
 
-export default function WelcomeModal() {
-  const [isOpen, setIsOpen] = useState(false);
+type WelcomeModalProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
 
-  useEffect(() => {
-    // Only show modal if it's been shown before, not on first visit.
-    const hasVisited = localStorage.getItem('ecoAspireVisited');
-    if (hasVisited) {
-      // Use a timeout to give the page time to load and feel less intrusive
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 1500);
-      return () => clearTimeout(timer);
-    } else {
-      localStorage.setItem('ecoAspireVisited', 'true');
-    }
-  }, []);
-
+export default function WelcomeModal({ open, onOpenChange }: WelcomeModalProps) {
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <div className="flex justify-center mb-4">
@@ -35,7 +23,7 @@ export default function WelcomeModal() {
           </DialogDescription>
         </DialogHeader>
         <div className="flex justify-center pt-4">
-          <Button onClick={() => setIsOpen(false)} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">Let's Go!</Button>
+          <Button onClick={() => onOpenChange(false)} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">Let's Go!</Button>
         </div>
       </DialogContent>
     </Dialog>

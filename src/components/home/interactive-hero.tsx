@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Monitor, Smartphone, Trees, Users, Award } from 'lucide-react';
+import { ArrowRight, Monitor, Smartphone, Trees, Users, Award, Leaf } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
@@ -48,11 +48,21 @@ export default function InteractiveHero({ onContinue }: InteractiveHeroProps) {
 
     return (
         <section className="relative w-full min-h-[calc(100vh-5rem)] flex flex-col justify-center items-center py-20 px-4 md:px-6 bg-background">
-             {/* Background shapes */}
+             {/* Background shapes and particles */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
                 <div className="absolute w-64 h-64 bg-primary/5 rounded-full -top-16 -left-16"></div>
                 <div className="absolute w-48 h-48 bg-accent/10 rounded-full -bottom-24 right-10"></div>
                 <div className="absolute w-32 h-32 border-2 border-secondary top-1/4 right-1/4"></div>
+                {[...Array(10)].map((_, i) => (
+                    <Leaf key={i} className="absolute text-primary/20 animate-pulse" style={{
+                        left: `${Math.random() * 100}%`,
+                        top: `${Math.random() * 100}%`,
+                        width: `${Math.random() * 12 + 8}px`,
+                        height: `${Math.random() * 12 + 8}px`,
+                        animationDuration: `${Math.random() * 5 + 5}s`,
+                        animationDelay: `${Math.random() * 5}s`
+                    }}/>
+                ))}
             </div>
 
             <div className="relative z-10 text-center max-w-4xl mx-auto">
@@ -60,38 +70,16 @@ export default function InteractiveHero({ onContinue }: InteractiveHeroProps) {
                     Welcome to EcoAspire!
                 </div>
                 <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter text-gray-900 font-headline">
-                    Your Journey to a Greener World Begins Here.
+                    Every Action Creates Ripples of Change.
                 </h1>
                 <p className="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-muted-foreground">
                     Choose your experience to start making an impact. Say 'Hello' to begin your voice-guided journey.
                 </p>
             </div>
-
-            <div className="relative z-10 grid md:grid-cols-2 gap-8 mt-16 max-w-4xl w-full">
-                {experiencePaths.map(path => (
-                    <div
-                        key={path.title}
-                        className={cn(
-                            "bg-card border-2 p-8 rounded-2xl text-center cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-2",
-                            selectedPath === path.title ? "border-primary shadow-2xl -translate-y-2" : "border-border"
-                        )}
-                        onClick={() => setSelectedPath(path.title)}
-                    >
-                        <div className="flex justify-center mb-6">
-                            <div className="w-20 h-20 bg-secondary flex items-center justify-center rounded-full">
-                                <path.icon className="w-10 h-10 text-primary" />
-                            </div>
-                        </div>
-                        <h3 className="text-2xl font-bold font-headline mb-2">{path.title}</h3>
-                        <p className="text-muted-foreground mb-4">{path.description}</p>
-                        <div className="text-sm font-semibold text-primary">{path.recommendation}</div>
-                    </div>
-                ))}
-            </div>
             
-            <div className="relative z-10 w-full max-w-4xl mt-16 text-center">
-                 <Button size="lg" className="h-14 text-xl group" disabled={!selectedPath} onClick={onContinue}>
-                    Continue <ArrowRight className="ml-3 h-6 w-6 transition-transform group-hover:translate-x-1" />
+            <div className="relative z-10 mt-12">
+                 <Button size="lg" className="h-14 text-xl group" onClick={onContinue}>
+                    Begin Your Journey <ArrowRight className="ml-3 h-6 w-6 transition-transform group-hover:translate-x-1" />
                 </Button>
             </div>
 

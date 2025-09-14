@@ -8,36 +8,36 @@ body {
 
 @layer base {
   :root {
-    --background: 38 60% 98%; /* #FAF9F6 light ivory */
+    --background: 90 20% 98%; /* #FAF9F6 light ivory */
     --foreground: 20 15% 25%;
 
     --card: 0 0% 100%;
     --card-foreground: 20 15% 25%;
 
-    --popover: 38 60% 98%;
+    --popover: 90 20% 98%;
     --popover-foreground: 20 15% 25%;
 
-    --primary: 135 44% 40%; /* #3A8D4E leafy green */
+    --primary: 142 45% 34%; /* #2e7d32 */
     --primary-foreground: 40 33% 97%;
 
-    --secondary: 206 100% 93%; /* #BAE7FF soft sky blue */
-    --secondary-foreground: 20 20% 10%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
 
     --muted: 38 40% 94%;
     --muted-foreground: 20 10% 40%;
 
-    --accent: 45 100% 51%; /* #FFC107 warm amber */
+    --accent: 28 35% 49%; /* #a67c52 */
     --accent-foreground: 20 15% 25%;
 
-    --destructive: 2 100% 75%; /* #FF867F fresh coral */
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 38 30% 90%;
     --input: 38 30% 92%;
-    --ring: 135 44% 40%;
+    --ring: 142 45% 34%;
 
-    --chart-1: 135 44% 40%;
-    --chart-2: 45 100% 51%;
+    --chart-1: 142 45% 34%;
+    --chart-2: 28 35% 49%;
     --chart-3: 206 100% 85%;
     --chart-4: 2 100% 75%;
     --chart-5: 150 40% 50%;
@@ -54,36 +54,36 @@ body {
 
   /* Remove dark theme if not needed */
   .dark {
-    --background: 38 60% 98%; /* #FAF9F6 light ivory */
+    --background: 90 20% 98%;
     --foreground: 20 15% 25%;
 
     --card: 0 0% 100%;
     --card-foreground: 20 15% 25%;
 
-    --popover: 38 60% 98%;
+    --popover: 90 20% 98%;
     --popover-foreground: 20 15% 25%;
 
-    --primary: 135 44% 40%; /* #3A8D4E leafy green */
+    --primary: 142 45% 34%;
     --primary-foreground: 40 33% 97%;
 
-    --secondary: 206 100% 93%; /* #BAE7FF soft sky blue */
-    --secondary-foreground: 20 20% 10%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
 
     --muted: 38 40% 94%;
     --muted-foreground: 20 10% 40%;
 
-    --accent: 45 100% 51%; /* #FFC107 warm amber */
+    --accent: 28 35% 49%;
     --accent-foreground: 20 15% 25%;
 
-    --destructive: 2 100% 75%; /* #FF867F fresh coral */
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 38 30% 90%;
     --input: 38 30% 92%;
-    --ring: 135 44% 40%;
+    --ring: 142 45% 34%;
     
-    --chart-1: 135 44% 40%;
-    --chart-2: 45 100% 51%;
+    --chart-1: 142 45% 34%;
+    --chart-2: 28 35% 49%;
     --chart-3: 206 100% 85%;
     --chart-4: 2 100% 75%;
     --chart-5: 150 40% 50%;
