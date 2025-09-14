@@ -1,22 +1,46 @@
 {
   "placeholderImages": [
     {
-      "id": "feature-1",
-      "description": "A close-up of a young green seedling pushing through soil, with a soft, blurry background.",
-      "imageUrl": "https://picsum.photos/seed/feat1/600/400",
-      "imageHint": "seedling soil"
+      "id": "hero-plant",
+      "description": "A lightbulb with a green plant growing inside.",
+      "imageUrl": "https://picsum.photos/seed/heroplant/600/600",
+      "imageHint": "plant lightbulb"
     },
     {
-      "id": "feature-2",
-      "description": "A futuristic, glowing line graph showing an upward trend, superimposed over a world map.",
-      "imageUrl": "https://picsum.photos/seed/feat2/600/400",
-      "imageHint": "data graph"
+      "id": "about-us",
+      "description": "A group of volunteers planting trees in a field.",
+      "imageUrl": "https://picsum.photos/seed/aboutus/600/600",
+      "imageHint": "volunteers planting"
     },
     {
-      "id": "feature-3",
-      "description": "A person's hand holding a smartphone that displays a glowing achievement badge with a leaf icon.",
-      "imageUrl": "https://picsum.photos/seed/feat3/600/400",
-      "imageHint": "achievement badge"
+      "id": "impact-1",
+      "description": "A clean beach with clear blue water.",
+      "imageUrl": "https://picsum.photos/seed/impact1/600/400",
+      "imageHint": "clean beach"
+    },
+    {
+      "id": "impact-2",
+      "description": "A dense forest with sun rays filtering through the trees.",
+      "imageUrl": "https://picsum.photos/seed/impact2/600/400",
+      "imageHint": "forest sunrays"
+    },
+    {
+      "id": "impact-3",
+      "description": "A person holding a reusable water bottle.",
+      "imageUrl": "https://picsum.photos/seed/impact3/600/400",
+      "imageHint": "reusable bottle"
+    },
+    {
+      "id": "impact-4",
+      "description": "A community garden with fresh vegetables.",
+      "imageUrl": "https://picsum.photos/seed/impact4/600/400",
+      "imageHint": "community garden"
+    },
+    {
+      "id": "contact-us",
+      "description": "An illustration of people communicating and connecting.",
+      "imageUrl": "https://picsum.photos/seed/contactus/600/500",
+      "imageHint": "communication illustration"
     }
   ]
 }

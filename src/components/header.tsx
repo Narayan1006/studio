@@ -1,16 +1,15 @@
 import Link from "next/link";
-import { Trees, Menu, Home as HomeIcon } from 'lucide-react';
+import { Trees, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
 const navLinks = [
-  { href: "/", label: "Home", icon: HomeIcon },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#features", label: "Features" },
+  { href: "/#impact", label: "Impact" },
+  { href: "/#contact", label: "Contact" },
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/challenges", label: "Challenges" },
-  { href: "/community", label: "Community" },
-  { href: "/learn", label: "Learn" },
-  { href: "/marketplace", label: "Marketplace" },
 ];
 
 export default function Header() {
@@ -23,17 +22,12 @@ export default function Header() {
       <nav className="ml-auto hidden lg:flex gap-6 items-center">
         {navLinks.map(link => (
           <Link key={link.href} href={link.href} className="text-base font-medium text-gray-700 hover:text-primary hover:underline underline-offset-4 transition-colors flex items-center gap-2" prefetch={false}>
-            {link.icon && <link.icon className="h-4 w-4" />}
             {link.label}
           </Link>
         ))}
-         <Button variant="outline" size="sm" asChild className="rounded-full hover:bg-secondary">
-          <Link href="/profile">
-            <Avatar className="h-7 w-7 mr-2 border-2 border-primary/50">
-              <AvatarImage src="https://picsum.photos/seed/avatar/100" alt="User avatar" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            Profile
+         <Button asChild className="rounded-full">
+          <Link href="/challenges">
+            Get Started
           </Link>
         </Button>
       </nav>
@@ -53,13 +47,14 @@ export default function Header() {
               </Link>
               {navLinks.map(link => (
                 <Link key={link.href} href={link.href} className="text-gray-700 hover:text-primary transition-colors flex items-center gap-2">
-                  {link.icon && <link.icon className="h-5 w-5" />}
                   {link.label}
                 </Link>
               ))}
-               <Link href="/profile" className="text-gray-700 hover:text-primary transition-colors border-t pt-6 mt-4">
-                Profile
-              </Link>
+               <Button asChild className="rounded-full mt-4">
+                <Link href="/challenges">
+                  Get Started
+                </Link>
+              </Button>
             </nav>
           </SheetContent>
         </Sheet>
