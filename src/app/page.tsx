@@ -11,9 +11,11 @@ import Contact from '@/components/home/contact';
 import { Button } from '@/components/ui/button';
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import DemoModal from '@/components/demo-modal';
 
 export default function Home() {
   const [showScroll, setShowScroll] = useState(false);
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
 
   const checkScrollTop = () => {
     if (!showScroll && window.pageYOffset > 400){
@@ -39,7 +41,7 @@ export default function Home() {
       <div className="relative flex min-h-screen flex-col bg-background">
         <Header />
         <main className="flex-1">
-          <InteractiveHero />
+          <InteractiveHero onTakeTour={() => setDemoModalOpen(true)} />
           <About />
           <Services />
           <Impact />
@@ -53,6 +55,7 @@ export default function Home() {
           <ArrowUp className="h-6 w-6" />
         </Button>
       )}
+      <DemoModal open={demoModalOpen} onOpenChange={setDemoModalOpen} />
     </>
   );
 }

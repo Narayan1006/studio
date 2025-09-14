@@ -2,10 +2,14 @@
 
 import { useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { Leaf, Users, Target, CheckCircle, Mic } from 'lucide-react';
+import { Leaf, Users, Target, CheckCircle, Mic, Telescope } from 'lucide-react';
 import Link from 'next/link';
 
-const InteractiveHero = () => {
+type InteractiveHeroProps = {
+  onTakeTour: () => void;
+};
+
+const InteractiveHero = ({ onTakeTour }: InteractiveHeroProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -74,11 +78,9 @@ const InteractiveHero = () => {
                     Start Your Impact Journey
                 </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto bg-background/70 backdrop-blur-sm text-base h-14 px-8 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <Link href="/community">
-                    <Users className="mr-2 h-6 w-6" />
-                    Explore Community Forest
-                </Link>
+            <Button onClick={onTakeTour} size="lg" variant="outline" className="w-full sm:w-auto bg-background/70 backdrop-blur-sm text-base h-14 px-8 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+              <Telescope className="mr-2 h-6 w-6" />
+              Take a Quick Tour
             </Button>
             <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto text-base h-14 px-8 rounded-full shadow-lg bg-accent/90 text-white hover:bg-accent hover:-translate-y-1 transition-all duration-300">
                 <Link href="/challenges">
