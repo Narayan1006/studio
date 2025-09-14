@@ -4,6 +4,10 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import VoiceController from '@/components/voice-controller';
 import InteractiveHero from '@/components/home/interactive-hero';
+import About from '@/components/home/about';
+import Services from '@/components/home/services';
+import Impact from '@/components/home/impact';
+import Contact from '@/components/home/contact';
 import { Button } from '@/components/ui/button';
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -36,7 +40,12 @@ export default function Home() {
         <Header />
         <main className="flex-1">
           <InteractiveHero />
+          <About />
+          <Services />
+          <Impact />
+          <Contact />
         </main>
+        <Footer />
       </div>
       <VoiceController />
        {showScroll && (
