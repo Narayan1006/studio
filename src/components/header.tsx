@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Trees, Menu } from 'lucide-react';
+import { Trees, Menu, Home as HomeIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
 const navLinks = [
+  { href: "/", label: "Home", icon: HomeIcon },
   { href: "/#features", label: "Features" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/challenges", label: "Challenges" },
@@ -22,7 +23,8 @@ export default function Header() {
       </Link>
       <nav className="ml-auto hidden lg:flex gap-6 items-center">
         {navLinks.map(link => (
-          <Link key={link.href} href={link.href} className="text-base font-medium text-gray-700 hover:text-primary hover:underline underline-offset-4 transition-colors" prefetch={false}>
+          <Link key={link.href} href={link.href} className="text-base font-medium text-gray-700 hover:text-primary hover:underline underline-offset-4 transition-colors flex items-center gap-2" prefetch={false}>
+            {link.icon && <link.icon className="h-4 w-4" />}
             {link.label}
           </Link>
         ))}
@@ -51,7 +53,8 @@ export default function Header() {
                 <span className="text-xl">EcoAspire</span>
               </Link>
               {navLinks.map(link => (
-                <Link key={link.href} href={link.href} className="text-gray-700 hover:text-primary transition-colors">
+                <Link key={link.href} href={link.href} className="text-gray-700 hover:text-primary transition-colors flex items-center gap-2">
+                  {link.icon && <link.icon className="h-5 w-5" />}
                   {link.label}
                 </Link>
               ))}
