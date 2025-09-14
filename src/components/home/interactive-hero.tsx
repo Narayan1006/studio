@@ -6,6 +6,10 @@ import { ArrowRight, Monitor, Smartphone, Trees, Users, Award } from 'lucide-rea
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
+type InteractiveHeroProps = {
+    onContinue: () => void;
+};
+
 const experiencePaths = [
     {
         icon: Monitor,
@@ -39,7 +43,7 @@ const mainActions = [
     }
 ]
 
-export default function InteractiveHero() {
+export default function InteractiveHero({ onContinue }: InteractiveHeroProps) {
     const [selectedPath, setSelectedPath] = useState<string | null>(null);
 
     return (
@@ -86,7 +90,7 @@ export default function InteractiveHero() {
             </div>
             
             <div className="relative z-10 w-full max-w-4xl mt-16 text-center">
-                 <Button size="lg" className="h-14 text-xl group" disabled={!selectedPath}>
+                 <Button size="lg" className="h-14 text-xl group" disabled={!selectedPath} onClick={onContinue}>
                     Continue <ArrowRight className="ml-3 h-6 w-6 transition-transform group-hover:translate-x-1" />
                 </Button>
             </div>
