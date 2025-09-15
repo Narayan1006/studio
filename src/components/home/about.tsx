@@ -34,7 +34,7 @@ export default function About() {
           <div>
             <h3 className="text-lg font-semibold text-primary uppercase">About Us</h3>
             <h2 className="text-3xl lg:text-4xl font-extrabold font-headline text-gray-900 mt-2">
-                Welcome to EcoAspire
+                Welcome to EcoImmerse
             </h2>
             <p className="mt-4 text-muted-foreground">
                 We are a passionate team dedicated to creating a positive impact on the environment. Our platform empowers individuals and communities to take meaningful actions for a sustainable future.

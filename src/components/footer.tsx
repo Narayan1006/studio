@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="flex flex-col">
           <Link href="/" className="flex items-center gap-2 mb-4 group" prefetch={false}>
             <Trees className="h-8 w-8 text-primary transition-transform duration-300 group-hover:rotate-12" />
-            <span className="font-semibold text-2xl font-headline">EcoAspire</span>
+            <span className="font-semibold text-2xl font-headline">EcoImmerse</span>
           </Link>
           <p className="text-sm text-muted-foreground max-w-xs">
             Join our community to make a difference. Let's work together to build a sustainable future for generations to come.
@@ -48,7 +48,7 @@ export default function Footer() {
             <h4 className="font-semibold text-lg mb-4">Contact</h4>
             <nav className="flex flex-col gap-3">
                 <p className="text-base text-muted-foreground">New Delhi, India</p>
-                <p className="text-base text-muted-foreground">contact@ecoaspire.com</p>
+                <p className="text-base text-muted-foreground">contact@ecoimmerse.com</p>
                 <p className="text-base text-muted-foreground">+91 12345 67890</p>
             </nav>
         </div>
@@ -70,7 +70,7 @@ export default function Footer() {
       </div>
        <div className="container mx-auto text-center mt-12 border-t pt-8">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} EcoAspire. All rights reserved.
+            © {new Date().getFullYear()} EcoImmerse. All rights reserved.
           </p>
         </div>
     </footer>

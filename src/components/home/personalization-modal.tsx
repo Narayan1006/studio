@@ -52,7 +52,7 @@ export default function PersonalizationModal({ open, onOpenChange }: Personaliza
       <DialogContent className="max-w-5xl w-full bg-background/80 backdrop-blur-lg border-2 p-12">
         <div className="text-center mb-8">
             <h2 className="text-4xl font-extrabold font-headline">Choose Your Adventure</h2>
-            <p className="text-muted-foreground mt-2 text-lg">How would you like to begin your EcoAspire journey?</p>
+            <p className="text-muted-foreground mt-2 text-lg">How would you like to begin your EcoImmerse journey?</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">

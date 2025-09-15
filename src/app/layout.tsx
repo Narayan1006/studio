@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'EcoAspire',
+  title: 'EcoImmerse',
   description: 'Gamified environmental learning for a brighter future.',
 };
 

@@ -34,7 +34,7 @@ export default function Impact() {
           Understanding Our Environmental Footprint
         </h2>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
-            India's rapid growth presents significant environmental challenges. The data below highlights the urgent need for collective action. This is where your journey with EcoAspire begins.
+            India's rapid growth presents significant environmental challenges. The data below highlights the urgent need for collective action. This is where your journey with EcoImmerse begins.
         </p>
         <div className="mt-12 grid md:grid-cols-3 gap-8 text-left">
             {stats.map(stat => (

@@ -30,7 +30,7 @@ export default function Header() {
       <div className="flex items-center">
         <Link href="/" className="flex items-center justify-center group" prefetch={false}>
             <Trees className="h-8 w-8 text-primary transition-transform duration-300 group-hover:rotate-12" />
-            <span className="ml-3 font-bold text-2xl font-headline">EcoAspire</span>
+            <span className="ml-3 font-bold text-2xl font-headline">EcoImmerse</span>
         </Link>
         <div className="hidden lg:flex items-center ml-6 border-l pl-6">
             <nav className="flex gap-6 items-center">
@@ -91,7 +91,7 @@ export default function Header() {
                 <nav className="grid gap-6 text-lg font-medium mt-12">
                 <Link href="/" className="flex items-center gap-2 text-lg font-semibold mb-4">
                     <Trees className="h-8 w-8 text-primary" />
-                    <span className="text-xl">EcoAspire</span>
+                    <span className="text-xl">EcoImmerse</span>
                 </Link>
                 {navLinks.map(link => (
                     <Link key={link.label} href={link.href} className="text-gray-700 hover:text-primary transition-colors flex items-center gap-3">
