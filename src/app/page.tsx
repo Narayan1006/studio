@@ -11,7 +11,9 @@ import Contact from '@/components/home/contact';
 import { Button } from '@/components/ui/button';
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import DemoModal from '@/components/demo-modal';
+import dynamic from 'next/dynamic';
+
+const DemoModal = dynamic(() => import('@/components/demo-modal'), { ssr: false });
 
 export default function Home() {
   const [showScroll, setShowScroll] = useState(false);
