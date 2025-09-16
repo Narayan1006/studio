@@ -1,9 +1,22 @@
+"use client";
+
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Zap, Leaf, Droplets, Award } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 const challenges = [
   { title: "Weekend Cleanup", points: 100, difficulty: "Medium", icon: Leaf },
@@ -50,7 +63,23 @@ export default function ChallengesPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex-grow flex items-end mt-4">
-                <Button className="w-full h-12 text-lg font-semibold transition-transform duration-200 group-hover:scale-105">Join Challenge</Button>
+                 <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button className="w-full h-12 text-lg font-semibold transition-transform duration-200 group-hover:scale-105">Join Challenge</Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Join the "{challenge.title}" Challenge?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        You're about to accept this challenge. Are you ready to make an impact and earn {challenge.points} points?
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction>Let's do it!</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </CardContent>
             </Card>
           ))}

@@ -1,10 +1,21 @@
+"use client";
+
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Image from 'next/image';
-import { Video, Puzzle, Gamepad2, Download } from 'lucide-react';
+import { Video, Puzzle, Gamepad2 } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { useState } from 'react';
 
 const learningContent = {
   videos: [
@@ -25,16 +36,31 @@ const learningContent = {
 };
 
 const LearningCard = ({ title, image, description, buttonText }: { title: string, image: string, description: string, buttonText: string }) => (
-  <Card className="flex flex-col group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-    <CardHeader className="p-0">
-      <Image src={`https://picsum.photos/seed/${image}/400/225`} alt={title} width={400} height={225} className="rounded-t-lg transition-transform duration-300 group-hover:scale-105" />
-    </CardHeader>
-    <CardContent className="flex-grow flex flex-col p-6">
-      <CardTitle className="text-xl font-bold mb-2">{title}</CardTitle>
-      <CardDescription className="flex-grow">{description}</CardDescription>
-      <Button className="w-full mt-4 h-11 text-base font-semibold">{buttonText}</Button>
-    </CardContent>
-  </Card>
+  <Dialog>
+    <Card className="flex flex-col group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+      <CardHeader className="p-0">
+        <Image src={`https://picsum.photos/seed/${image}/400/225`} alt={title} width={400} height={225} className="rounded-t-lg transition-transform duration-300 group-hover:scale-105" />
+      </CardHeader>
+      <CardContent className="flex-grow flex flex-col p-6">
+        <CardTitle className="text-xl font-bold mb-2">{title}</CardTitle>
+        <CardDescription className="flex-grow">{description}</CardDescription>
+        <DialogTrigger asChild>
+          <Button className="w-full mt-4 h-11 text-base font-semibold">{buttonText}</Button>
+        </DialogTrigger>
+      </CardContent>
+    </Card>
+    <DialogContent className="sm:max-w-[625px]">
+      <DialogHeader>
+        <DialogTitle className="text-2xl font-bold">{title}</DialogTitle>
+        <DialogDescription>
+          This is where the content for "{title}" would be loaded. For now, it's just a placeholder.
+        </DialogDescription>
+      </DialogHeader>
+      <div className="py-8 text-center bg-muted rounded-lg">
+        <p>Interactive content coming soon!</p>
+      </div>
+    </DialogContent>
+  </Dialog>
 );
 
 export default function LearnPage() {
