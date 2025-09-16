@@ -15,11 +15,11 @@ import {
 
 const navLinks = [
   { href: "/", label: "Home", icon: Home },
+  { href: "/learn", label: "Learn", icon: BookOpen },
   { href: "/challenges", label: "Challenges", icon: Trophy },
   { href: "/dashboard", label: "Dashboard", icon: BarChart },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/community", label: "Community", icon: Users },
-  { href: "/learn", label: "Learn", icon: BookOpen },
   { href: "/marketplace", label: "Marketplace", icon: ShoppingBag },
 ];
 
