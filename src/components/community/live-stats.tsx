@@ -46,7 +46,7 @@ const StatCard = ({ icon: Icon, title, value, unit }: { icon: React.ElementType,
         <CardTitle className="text-xl font-semibold text-muted-foreground">{title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-5xl font-extrabold text-primary">
+        <p className="text-4xl lg:text-5xl font-extrabold text-primary">
           {Math.round(displayValue).toLocaleString()}
         </p>
         <p className="text-sm font-semibold text-muted-foreground mt-1">{unit}</p>

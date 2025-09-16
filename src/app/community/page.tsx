@@ -31,25 +31,6 @@ export default function CommunityPage() {
                 <p className="mt-2 text-muted-foreground font-semibold">See what our community has grown today!</p>
             </CardContent>
         </Card>
-        
-        <div className="relative w-full h-[600px] bg-white rounded-xl p-4 overflow-hidden shadow-inner border">
-            <p className="text-center text-muted-foreground">[Interactive cartoon forest visualization will be here]</p>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                <Leaf className="h-32 w-32 text-primary/30" />
-            </div>
-             <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2">
-                <Leaf className="h-20 w-20 text-primary/20" />
-            </div>
-             <div className="absolute bottom-1/4 right-1/4 -translate-x-1/2 -translate-y-1/2">
-                <Leaf className="h-24 w-24 text-primary/40" />
-            </div>
-            <div className="absolute top-1/3 right-1/4">
-                <Leaf className="h-16 w-16 text-primary/20" />
-            </div>
-            <div className="absolute bottom-1/3 left-1/3">
-                <Leaf className="h-28 w-28 text-primary/30" />
-            </div>
-        </div>
       </main>
       <Footer />
     </div>
