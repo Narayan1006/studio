@@ -6,7 +6,7 @@ import Footer from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, Zap, Leaf, Droplets, Award, User, Users, School } from 'lucide-react';
+import { Search, Zap, Leaf, Droplets, Award, BrainCircuit, Users, School } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,25 +19,25 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 
-const individualChallenges = [
-  { title: "Energy-Free Hour", points: 50, difficulty: "Easy", icon: Zap },
-  { title: "No Single-Use Plastic Day", points: 120, difficulty: "Medium", icon: Leaf },
-  { title: "Fix a Leaky Faucet", points: 75, difficulty: "Easy", icon: Droplets },
+const challengesGrade6Below = [
+  { title: "Energy-Free Hour", points: 50, icon: Zap, description: "Turn off all lights and electronics for one hour with your family." },
+  { title: "Recycling Sorter", points: 40, icon: Leaf, description: "Help your family sort recyclables like paper, plastic, and glass." },
+  { title: "Water Watcher", points: 60, icon: Droplets, description: "Make sure no faucets are dripping at home for a whole day." },
 ];
 
-const teamChallenges = [
-  { title: "Weekend Park Cleanup", points: 250, difficulty: "Medium", icon: Users },
-  { title: "Community Recycling Drive", points: 400, difficulty: "Hard", icon: Users },
-  { title: "Organize a Tree Planting", points: 350, difficulty: "Hard", icon: Users },
+const challengesAboveGrade6 = [
+  { title: "No Single-Use Plastic Day", points: 120, icon: Users, description: "Avoid using any single-use plastic items like bottles, bags, or straws for a full day." },
+  { title: "Research a Renewable Energy", points: 100, icon: BrainCircuit, description: "Write a short report on how solar, wind, or hydro power works." },
+  { title: "Organize a Book Swap", points: 150, icon: Users, description: "Set up a book exchange at school to promote reusing instead of buying new." },
 ];
 
-const schoolChallenges = [
-  { title: "Campus Energy Audit", points: 800, difficulty: "Hard", icon: School },
-  { title: "Inter-Class Recycling Contest", points: 600, difficulty: "Medium", icon: School },
-  { title: "Host a Sustainability Fair", points: 1000, difficulty: "Expert", icon: School },
+const challengesAdult = [
+  { title: "Weekend Park Cleanup", points: 250, icon: School, description: "Organize or join a cleanup event at a local park or beach." },
+  { title: "Community Recycling Drive", points: 400, icon: Users, description: "Lead a drive to collect and recycle electronics, batteries, or other items." },
+  { title: "Host a Sustainability Workshop", points: 1000, icon: School, description: "Teach others in your community about a topic like composting or reducing waste." },
 ];
 
-const ChallengeCard = ({ challenge }: { challenge: { title: string, points: number, difficulty: string, icon: React.ElementType } }) => (
+const ChallengeCard = ({ challenge }: { challenge: { title: string, points: number, icon: React.ElementType, description: string } }) => (
     <Card className="flex flex-col group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardHeader>
         <div className="flex justify-between items-start">
@@ -50,9 +50,8 @@ const ChallengeCard = ({ challenge }: { challenge: { title: string, points: numb
             </div>
         </div>
         <CardTitle className="pt-4 text-2xl font-bold">{challenge.title}</CardTitle>
-        <CardDescription className="flex items-center gap-2 pt-1">
-          <Award className="h-4 w-4 text-primary/80"/> 
-          <span>{challenge.difficulty} Difficulty</span>
+        <CardDescription className="flex-grow pt-1">
+          {challenge.description}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow flex items-end mt-4">
@@ -94,27 +93,27 @@ export default function ChallengesPage() {
         </div>
 
         <section className="mb-20">
-          <h2 className="text-3xl font-bold font-headline mb-8 border-l-4 border-primary pl-4 flex items-center gap-3"><User/>Individual Challenges</h2>
+          <h2 className="text-3xl font-bold font-headline mb-8 border-l-4 border-primary pl-4">For Students (Grade 6 and Below)</h2>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {individualChallenges.map((challenge) => (
+              {challengesGrade6Below.map((challenge) => (
                 <ChallengeCard key={challenge.title} challenge={challenge} />
               ))}
           </div>
         </section>
 
          <section className="mb-20">
-          <h2 className="text-3xl font-bold font-headline mb-8 border-l-4 border-primary pl-4 flex items-center gap-3"><Users/>Team Challenges</h2>
+          <h2 className="text-3xl font-bold font-headline mb-8 border-l-4 border-primary pl-4">For Students (Above Grade 6)</h2>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {teamChallenges.map((challenge) => (
+              {challengesAboveGrade6.map((challenge) => (
                 <ChallengeCard key={challenge.title} challenge={challenge} />
               ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold font-headline mb-8 border-l-4 border-primary pl-4 flex items-center gap-3"><School/>School & Community Challenges</h2>
+          <h2 className="text-3xl font-bold font-headline mb-8 border-l-4 border-primary pl-4">For College Students & Adults</h2>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {schoolChallenges.map((challenge) => (
+              {challengesAdult.map((challenge) => (
                 <ChallengeCard key={challenge.title} challenge={challenge} />
               ))}
           </div>
