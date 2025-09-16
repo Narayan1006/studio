@@ -3,7 +3,7 @@ import Footer from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Settings, Award, BarChart, CheckCircle, User as UserIcon, Shield, School } from 'lucide-react';
+import { Settings, Award, BarChart, CheckCircle, User as UserIcon, Shield, School, Trophy, Leaf, Target } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const userProfile = {
@@ -16,7 +16,7 @@ const userProfile = {
         challengesCompleted: 34,
         rank: 1,
     },
-    badges: ["Recycle Ranger", "Tree Planter", "Water Saver"],
+    badges: ["Recycle Ranger", "Tree Planter", "Water Saver", "Energy Star"],
 };
 
 const categoryInfo = {
@@ -32,8 +32,8 @@ export default function ProfilePage() {
     <div className="flex flex-col min-h-screen bg-secondary/30">
       <Header />
       <main className="flex-1 container mx-auto px-4 py-32 sm:px-6 lg:px-8">
-        <Card className="max-w-4xl mx-auto shadow-xl">
-            <CardHeader className="text-center p-8 relative">
+        <Card className="max-w-4xl mx-auto shadow-xl overflow-hidden">
+            <CardHeader className="text-center p-8 bg-secondary/40 relative">
                 <Avatar className="w-40 h-40 mx-auto mb-6 border-8 border-primary/80 shadow-lg">
                     <AvatarImage src={userProfile.avatar} alt="User avatar" />
                     <AvatarFallback>{userProfile.name.charAt(0)}</AvatarFallback>
@@ -46,33 +46,55 @@ export default function ProfilePage() {
                         {userProfile.category}
                     </Badge>
                 </div>
-                <Button variant="ghost" size="icon" className="absolute top-6 right-6 text-muted-foreground hover:bg-secondary hover:text-primary">
+                <Button variant="ghost" size="icon" className="absolute top-6 right-6 text-muted-foreground hover:bg-background hover:text-primary">
                     <Settings className="h-6 w-6" />
                     <span className="sr-only">Settings</span>
                 </Button>
             </CardHeader>
             <CardContent className="p-8 mt-0 grid gap-8 md:grid-cols-2">
                 <Card className="hover:shadow-lg transition-shadow">
-                    <CardHeader className="flex flex-row items-center justify-between">
-                        <CardTitle className="text-2xl font-bold">My Stats</CardTitle>
-                        <BarChart className="h-6 w-6 text-primary"/>
+                    <CardHeader>
+                        <CardTitle className="text-2xl font-bold flex items-center gap-3">
+                           <BarChart className="h-6 w-6 text-primary"/>
+                           My Stats
+                        </CardTitle>
                     </CardHeader>
-                    <CardContent className="space-y-4 text-lg">
-                        <div className="flex justify-between"><span>Leaderboard Rank:</span> <span className="font-bold text-gray-800">#{userProfile.stats.rank}</span></div>
-                        <div className="flex justify-between"><span>Eco-Points:</span> <span className="font-bold text-gray-800">{userProfile.stats.points.toLocaleString()}</span></div>
-                        <div className="flex justify-between"><span>Challenges Completed:</span> <span className="font-bold text-gray-800">{userProfile.stats.challengesCompleted}</span></div>
+                    <CardContent className="space-y-6">
+                        <div className="flex items-center gap-4 p-4 bg-secondary/50 rounded-lg">
+                            <Trophy className="h-10 w-10 text-accent"/>
+                            <div>
+                                <p className="text-sm text-muted-foreground">Leaderboard Rank</p>
+                                <p className="text-2xl font-bold text-gray-800">#{userProfile.stats.rank}</p>
+                            </div>
+                        </div>
+                         <div className="flex items-center gap-4 p-4 bg-secondary/50 rounded-lg">
+                            <Leaf className="h-10 w-10 text-primary"/>
+                            <div>
+                                <p className="text-sm text-muted-foreground">Eco-Points</p>
+                                <p className="text-2xl font-bold text-gray-800">{userProfile.stats.points.toLocaleString()}</p>
+                            </div>
+                        </div>
+                         <div className="flex items-center gap-4 p-4 bg-secondary/50 rounded-lg">
+                            <Target className="h-10 w-10 text-destructive"/>
+                            <div>
+                                <p className="text-sm text-muted-foreground">Challenges Completed</p>
+                                <p className="text-2xl font-bold text-gray-800">{userProfile.stats.challengesCompleted}</p>
+                            </div>
+                        </div>
                     </CardContent>
                 </Card>
                  <Card className="hover:shadow-lg transition-shadow">
-                    <CardHeader className="flex flex-row items-center justify-between">
-                        <CardTitle className="text-2xl font-bold">My Badges</CardTitle>
-                        <Award className="h-6 w-6 text-accent"/>
+                    <CardHeader>
+                        <CardTitle className="text-2xl font-bold flex items-center gap-3">
+                            <Award className="h-6 w-6 text-accent"/>
+                            My Badges
+                        </CardTitle>
                     </CardHeader>
                     <CardContent className="flex flex-wrap gap-4">
                        {userProfile.badges.map(badge => (
-                         <div key={badge} className="flex items-center gap-2 p-3 bg-secondary rounded-lg font-semibold text-primary">
+                         <div key={badge} className="flex items-center gap-3 p-3 bg-secondary rounded-lg font-semibold text-primary shadow-sm hover:bg-primary/10 transition-colors cursor-pointer">
                             <CheckCircle className="h-6 w-6"/>
-                            <span>{badge}</span>
+                            <span className="text-base">{badge}</span>
                         </div>
                        ))}
                     </CardContent>
