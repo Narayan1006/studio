@@ -1,7 +1,14 @@
+"use client";
+
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { User, Users, School, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { getAuth, signInAnonymously } from "firebase/auth";
+import { app } from "@/lib/firebase";
+import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
+
 
 const profileTypes = [
     {
@@ -9,25 +16,45 @@ const profileTypes = [
         title: "Individual",
         description: "Start your personal journey to make an impact. Track your progress and earn rewards.",
         cta: "Continue as Individual",
-        href: "#"
     },
     {
         icon: Users,
         title: "Team",
         description: "Collaborate with friends, family, or colleagues. Compete in challenges and climb the leaderboard.",
         cta: "Continue as a Team",
-        href: "#"
     },
     {
         icon: School,
         title: "School or College",
         description: "Bring EcoImmerse to your campus. Engage students and foster a culture of sustainability.",
         cta: "Continue as an Institution",
-        href: "#"
     },
 ]
 
 export default function LoginPage() {
+    const router = useRouter();
+    const { toast } = useToast();
+    const auth = getAuth(app);
+
+    const handleLogin = async (profileType: string) => {
+        try {
+            await signInAnonymously(auth);
+            toast({
+                title: "Login Successful!",
+                description: `Welcome! You are logged in as ${profileType}.`,
+            });
+            router.push('/dashboard');
+        } catch (error) {
+            console.error("Anonymous sign-in failed:", error);
+            toast({
+                title: "Login Failed",
+                description: "Could not sign in. Please try again later.",
+                variant: "destructive",
+            })
+        }
+    };
+
+
   return (
     <div className="flex flex-col min-h-screen items-center justify-center bg-secondary/30 p-4">
       <div className="text-center mb-12">
@@ -46,11 +73,9 @@ export default function LoginPage() {
               <CardDescription className="mt-2 text-base">{profile.description}</CardDescription>
             </CardHeader>
             <CardContent className="flex-grow flex items-end p-6 bg-secondary/40">
-              <Button asChild className="w-full h-12 text-lg font-semibold">
-                <Link href={profile.href}>
+              <Button onClick={() => handleLogin(profile.title)} className="w-full h-12 text-lg font-semibold">
                     {profile.cta}
                     <ArrowRight className="ml-2 h-5 w-5"/>
-                </Link>
               </Button>
             </CardContent>
           </Card>
