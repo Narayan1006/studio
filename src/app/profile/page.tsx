@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from 'react';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -6,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Settings, Award, BarChart, CheckCircle, User as UserIcon, Shield, School, Trophy, Leaf, Target } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
-const userProfile = {
+const defaultProfile = {
     name: "Eco Warrior",
     avatar: "https://picsum.photos/seed/avatar/200",
     joinDate: "Joined January 2024",
@@ -19,14 +22,55 @@ const userProfile = {
     badges: ["Recycle Ranger", "Tree Planter", "Water Saver", "Energy Star"],
 };
 
-const categoryInfo = {
-    "Individual": { icon: UserIcon, color: "bg-blue-500 hover:bg-blue-600" },
-    "Team": { icon: Shield, color: "bg-green-500 hover:bg-green-600" },
-    "School": { icon: School, color: "bg-purple-500 hover:bg-purple-600" },
-}
+const categoryInfo: { [key: string]: { icon: React.ElementType, color: string, name: string, stats: any, badges: string[], avatar: string } } = {
+    "Individual": { 
+        icon: UserIcon, 
+        color: "bg-blue-500 hover:bg-blue-600", 
+        name: "Eco Warrior", 
+        stats: { points: 5230, challengesCompleted: 34, rank: 1 }, 
+        badges: ["Recycle Ranger", "Tree Planter", "Water Saver", "Energy Star"],
+        avatar: "https://picsum.photos/seed/avatar-individual/200"
+    },
+    "Team": { 
+        icon: Shield, 
+        color: "bg-green-500 hover:bg-green-600", 
+        name: "The Terraforming Titans", 
+        stats: { points: 25400, challengesCompleted: 120, rank: 1 },
+        badges: ["Community Champions", "Top Team"],
+        avatar: "https://picsum.photos/seed/avatar-team/200"
+    },
+    "School or College": { 
+        icon: School, 
+        color: "bg-purple-500 hover:bg-purple-600", 
+        name: "Greenwood High", 
+        stats: { points: 150200, challengesCompleted: 500, rank: 1 },
+        badges: ["Campus Leader", "Sustainability Stars"],
+        avatar: "https://picsum.photos/seed/avatar-school/200"
+    },
+};
 
 export default function ProfilePage() {
-    const CategoryIcon = categoryInfo[userProfile.category as keyof typeof categoryInfo].icon;
+    const [userProfile, setUserProfile] = useState(defaultProfile);
+    const [CategoryIcon, setCategoryIcon] = useState<React.ElementType>(() => UserIcon);
+    const [categoryColor, setCategoryColor] = useState("bg-blue-500 hover:bg-blue-600");
+
+    useEffect(() => {
+        const storedProfileType = localStorage.getItem('userProfileType');
+        if (storedProfileType && categoryInfo[storedProfileType]) {
+            const profileData = categoryInfo[storedProfileType];
+            setUserProfile(prev => ({
+                ...prev,
+                category: storedProfileType,
+                name: profileData.name,
+                stats: profileData.stats,
+                badges: profileData.badges,
+                avatar: profileData.avatar,
+            }));
+            setCategoryIcon(() => profileData.icon);
+            setCategoryColor(profileData.color);
+        }
+    }, []);
+    
 
   return (
     <div className="flex flex-col min-h-screen bg-secondary/30">
@@ -41,7 +85,7 @@ export default function ProfilePage() {
                 <CardTitle className="text-4xl font-bold font-headline text-gray-900">{userProfile.name}</CardTitle>
                 <div className="flex justify-center items-center gap-4 mt-2">
                     <CardDescription className="text-lg text-muted-foreground">{userProfile.joinDate}</CardDescription>
-                    <Badge className={`text-base gap-2 ${categoryInfo[userProfile.category as keyof typeof categoryInfo].color} text-white`}>
+                    <Badge className={`text-base gap-2 ${categoryColor} text-white`}>
                         <CategoryIcon className="h-4 w-4" />
                         {userProfile.category}
                     </Badge>

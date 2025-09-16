@@ -39,6 +39,7 @@ export default function LoginPage() {
     const handleLogin = async (profileType: string) => {
         try {
             await signInAnonymously(auth);
+            localStorage.setItem('userProfileType', profileType);
             toast({
                 title: "Login Successful!",
                 description: `Welcome! You are logged in as ${profileType}.`,
