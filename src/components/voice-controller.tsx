@@ -22,7 +22,7 @@ export default function VoiceController() {
       playerRef.current = new Tone.Player({
           url: "https://cdn.pixabay.com/audio/2022/10/20/audio_1696201f35.mp3",
           loop: true,
-          autostart: true, // Autostart when loaded
+          autostart: true,
           fadeOut: 1,
           fadeIn: 1
       }).toDestination();
@@ -30,7 +30,9 @@ export default function VoiceController() {
       await Tone.loaded();
 
       setIsInitialized(true);
-      setIsMuted(false); // Start playing unmuted
+      if (playerRef.current) {
+        playerRef.current.volume.value = Tone.Destination.mute ? -Infinity : 0;
+      }
       console.log("Audio context started and sound loaded.");
 
     } catch (error) {
