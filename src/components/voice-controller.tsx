@@ -2,10 +2,10 @@
 
 import { useEffect, useState, useRef } from 'react';
 import * as Tone from 'tone';
-import { generatePersonalizedVoicePrompt } from '@/ai/flows/personalized-voice-prompt';
 import { Button } from '@/components/ui/button';
 import { Volume2, VolumeX, Mic } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { generatePersonalizedVoicePrompt } from '@/ai/flows/personalized-voice-prompt';
 
 export default function VoiceController() {
   const [isMuted, setIsMuted] = useState(true);
@@ -17,28 +17,21 @@ export default function VoiceController() {
     if (isInitialized) return;
 
     try {
-        await Tone.start();
-        
-        playerRef.current = new Tone.Player({
-            url: "https://cdn.pixabay.com/audio/2022/10/20/audio_1696201f35.mp3",
-            loop: true,
-            autostart: false,
-            fadeOut: 1,
-            fadeIn: 1
-        }).toDestination();
-        
-        await Tone.loaded();
+      await Tone.start();
+      
+      playerRef.current = new Tone.Player({
+          url: "https://cdn.pixabay.com/audio/2022/10/20/audio_1696201f35.mp3",
+          loop: true,
+          autostart: true, // Autostart when loaded
+          fadeOut: 1,
+          fadeIn: 1
+      }).toDestination();
+      
+      await Tone.loaded();
 
-        setIsInitialized(true);
-        console.log("Audio context started and sound loaded.");
-        
-        // Fetch and speak prompt
-        const promptData = await generatePersonalizedVoicePrompt({ userActivity: 'Landed on homepage', userProgress: 0 });
-        const utterance = new SpeechSynthesisUtterance(promptData.voicePrompt);
-        speechSynthesis.speak(utterance);
-        
-        // Start playing sound unmuted
-        setIsMuted(false);
+      setIsInitialized(true);
+      setIsMuted(false); // Start playing unmuted
+      console.log("Audio context started and sound loaded.");
 
     } catch (error) {
         console.error("Failed to start audio:", error);
@@ -50,25 +43,36 @@ export default function VoiceController() {
     }
   };
 
+  const handleVoiceCommand = async () => {
+    try {
+      const promptData = await generatePersonalizedVoicePrompt({ userActivity: 'Clicked voice button', userProgress: 50 });
+      const utterance = new SpeechSynthesisUtterance(promptData.voicePrompt);
+      speechSynthesis.speak(utterance);
+    } catch (error) {
+       console.error("Failed to get voice prompt:", error);
+       toast({
+            title: "Voice Error",
+            description: "Could not generate voice prompt.",
+            variant: "destructive"
+        })
+    }
+  };
+  
   useEffect(() => {
     if (!isInitialized || !playerRef.current) return;
     
-    if (!isMuted) {
-      if (playerRef.current.state !== 'started') {
-        playerRef.current.start();
-      }
-      Tone.getDestination().mute = false;
-    } else {
-      Tone.getDestination().mute = true;
-    }
+    Tone.getDestination().mute = isMuted;
+
   }, [isMuted, isInitialized]);
 
   // Initial interaction listener
   useEffect(() => {
     const handleFirstInteraction = () => {
+      if (!isInitialized) {
         initializeAudio();
-        window.removeEventListener('click', handleFirstInteraction);
-        window.removeEventListener('keydown', handleFirstInteraction);
+      }
+      window.removeEventListener('click', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
     };
 
     window.addEventListener('click', handleFirstInteraction);
@@ -79,7 +83,7 @@ export default function VoiceController() {
         window.removeEventListener('keydown', handleFirstInteraction);
         playerRef.current?.dispose();
     };
-  }, []);
+  }, [isInitialized]);
 
   return (
     <div className="fixed bottom-4 right-4 z-50 flex gap-2">
@@ -89,6 +93,7 @@ export default function VoiceController() {
             <div className="absolute top-full right-1/2 translate-x-1/2 w-0 h-0 border-t-8 border-t-card border-l-8 border-l-transparent border-r-8 border-r-transparent"></div>
           </div>
           <Button
+            onClick={handleVoiceCommand}
             variant="outline"
             size="icon"
             className="rounded-full bg-background/50 backdrop-blur-sm w-12 h-12"
