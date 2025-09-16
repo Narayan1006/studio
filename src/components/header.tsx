@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Trees, Menu, BarChart, Trophy, Users, Bell, User, Home, BookOpen, ShoppingBag } from 'lucide-react';
+import { Trees, Menu, BarChart, Trophy, Users, Bell, User, Home, BookOpen, ShoppingBag, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -74,8 +74,11 @@ export default function Header() {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                <span>Log out</span>
+                <DropdownMenuItem asChild>
+                    <Link href="/auth/login">
+                        <LogIn className="mr-2 h-4 w-4" />
+                        <span>Log In</span>
+                    </Link>
                 </DropdownMenuItem>
             </DropdownMenuContent>
             </DropdownMenu>
@@ -102,10 +105,14 @@ export default function Header() {
                         {link.label}
                     </Link>
                 ))}
-                 <div className="border-t pt-6 mt-6">
+                 <div className="border-t pt-6 mt-6 space-y-4">
                     <Link href="/profile" className="text-gray-700 hover:text-primary transition-colors flex items-center gap-3">
                         <User className="h-5 w-5" />
                         Profile
+                    </Link>
+                    <Link href="/auth/login" className="text-gray-700 hover:text-primary transition-colors flex items-center gap-3">
+                        <LogIn className="h-5 w-5" />
+                        Login
                     </Link>
                  </div>
                 </nav>
