@@ -2,6 +2,7 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Leaf, Users } from 'lucide-react';
+import LiveStats from '@/components/community/live-stats';
 
 export default function CommunityPage() {
   return (
@@ -13,7 +14,9 @@ export default function CommunityPage() {
             <p className="text-muted-foreground mt-2 text-lg">Every completed mission helps our forest grow!</p>
         </div>
 
-        <Card className="mb-12 shadow-lg">
+        <LiveStats />
+
+        <Card className="my-12 shadow-lg">
             <CardHeader>
                 <CardTitle className="text-center text-2xl font-bold flex items-center justify-center gap-3">
                   <Users className="h-6 w-6 text-primary"/>
