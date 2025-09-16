@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Trees, Menu, BarChart, Trophy, Users, Bell, User, Home, BookOpen, ShoppingBag, LogIn } from 'lucide-react';
+import { Trees, Menu, BarChart, Trophy, Users, Bell, User, Home, BookOpen, ShoppingBag, LogIn, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -17,6 +17,7 @@ const navLinks = [
   { href: "/", label: "Home", icon: Home },
   { href: "/learn", label: "Learn", icon: BookOpen },
   { href: "/challenges", label: "Challenges", icon: Trophy },
+  { href: "/challenges/verify", label: "Verify", icon: CheckCircle },
   { href: "/dashboard", label: "Dashboard", icon: BarChart },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/community", label: "Community", icon: Users },
