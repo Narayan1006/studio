@@ -13,9 +13,9 @@ export default function VoiceController() {
   const handleVoiceCommand = async () => {
     setIsProcessing(true);
     try {
-      const promptData = await generatePersonalizedVoicePrompt({ userActivity: 'Clicked voice button', userProgress: 50 });
-      const utterance = new SpeechSynthesisUtterance(promptData.voicePrompt);
-      speechSynthesis.speak(utterance);
+      // It will still fetch the prompt, but won't play it.
+      await generatePersonalizedVoicePrompt({ userActivity: 'Clicked voice button', userProgress: 50 });
+      // The following lines that caused audio output have been removed.
     } catch (error) {
        console.error("Failed to get voice prompt:", error);
        toast({
